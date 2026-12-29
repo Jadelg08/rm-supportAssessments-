@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>RM Support · HRSN · Eligibility</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#f4f6f5;--cd:#fff;--bd:#e1e7e4;--tx:#17231e;--mu:#66756e;--ac:#115740;--ac2:#2e9e78;--ab:#e5f1ec;--on:#fff;--wb:#fde9df;--wd:#eeaa8f;--wt:#8c2f10;--ok:#e3f4ec;--ot:#0c5a3c;--am:#fff4de;--at:#8a5a00;--sh:0 1px 2px rgba(20,40,30,.05)}
+:root[data-theme="dark"]{--bg:#0e1512;--cd:#16201b;--bd:#26352d;--tx:#e5eee9;--mu:#8da197;--ac:#5ccaa0;--ac2:#5ccaa0;--ab:#1b3a2e;--on:#06231a;--wb:#3a1f17;--wd:#8a4a35;--wt:#ffb9a0;--ok:#173a2b;--ot:#8be5c0;--am:#3a2d10;--at:#f3cc7a;--sh:none}
+*{box-sizing:border-box}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:var(--cd);border-bottom:1px solid var(--bd);padding:env(safe-area-inset-top,0px) 0 0}
+.top{max-width:1560px;margin:0 auto;padding:8px 20px 0;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;color:var(--ac);line-height:1.1}
+.brand small{display:block;font-weight:600;font-size:10.5px;letter-spacing:.1em;color:var(--mu)}
+.grow{flex:1}
+.tabs{display:flex;gap:2px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;color:var(--mu);font-weight:500}
+.tabs button.on{color:var(--ac);border-bottom-color:var(--ac);font-weight:600}
+.seg{display:flex;border:1px solid var(--bd);border-radius:999px;overflow:hidden;background:var(--bg)}
+.seg button{background:none;border:0;padding:6px 12px;font-size:13px;color:var(--mu)}
+.seg button.on{background:var(--ac);color:var(--on)}
+.tb{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:500;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.tb small{font-size:10.5px;color:var(--mu);font-weight:400}
+.tb:hover{border-color:var(--ac2)}
+#barrow{max-width:1560px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:6px 20px 7px}
+#barrow[hidden]{display:none}
+#bar{flex:1;height:4px;border-radius:99px;background:var(--ab);overflow:hidden}
+#bi{display:block;height:100%;width:0;background:var(--ac2);border-radius:99px;transition:width .3s ease}
+#bt{font-size:12px;color:var(--mu);min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:0 auto;padding:14px 16px 60px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:var(--sh)}
+h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--mu);margin:22px 2px 8px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+/* member */
+#mem{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+#av{width:46px;height:46px;border-radius:50%;background:var(--ab);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}
+#av svg{width:24px;height:24px}
+#fn{flex:1;min-width:200px;font-size:20px;font-weight:600;border:0;border-bottom:1px solid var(--bd);background:transparent;color:var(--tx);padding:6px 2px}
+#fn:focus{outline:none;border-bottom-color:var(--ac)}
+#mrow{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pillbtn{border:1px solid var(--bd);background:var(--cd);border-radius:999px;padding:6px 12px;font-size:13px}
+.pillbtn.on{background:var(--ab);border-color:var(--ac2);color:var(--ac);font-weight:600}
+.danger{color:var(--wt);border-color:var(--wd);background:var(--cd)}
+/* question */
+.q{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:10px 0;box-shadow:var(--sh)}
+.q.done{border-color:var(--ac2)}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--ac);background:var(--ab);border-radius:4px;padding:1px 6px;margin-bottom:6px}
+.ins{font-size:12.5px;color:var(--mu);margin-bottom:8px}
+.script{border-left:4px solid var(--ac2);background:var(--bg);border-radius:0 10px 10px 0;padding:10px 14px;font-size:17px;font-weight:600;line-height:1.35}
+.script.nv{border-left-color:var(--bd);font-size:15px;font-weight:500}
+body.m-both .e.blk,body.m-both .script .e,body.m-both .ins .e{display:block;font-size:.78em;font-weight:400;color:var(--mu);margin-top:3px}
+body.m-es .e,body.m-en .s{display:none}
+body.m-both .u .e::before,body.m-both .chip .e::before,body.m-both h2 .e::before{content:" / "}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--cd);border-radius:999px;padding:9px 15px;font-size:15px;text-align:left;flex:1 1 200px}
+.chip kbd{font:600 11px ui-monospace,Menlo,monospace;border:1px solid var(--bd);border-radius:5px;padding:0 5px;color:var(--mu);background:var(--bg)}
+body:not(.wz) .chip kbd{display:none}
+body:not(.wz) .chip{flex:0 1 auto}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
+.chip.on kbd{background:transparent;color:var(--on);border-color:rgba(255,255,255,.5)}
+.chip.on.bad{background:var(--wb);border-color:var(--wd);color:var(--wt)}
+.chip.on.bad kbd{color:var(--wt);border-color:var(--wd)}
+.guide{margin-top:10px;background:var(--am);color:var(--at);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.guide .btn{margin-top:8px}
+textarea,input{font:inherit;color:var(--tx)}
+.q textarea{width:100%;margin-top:10px;border:1px dashed var(--bd);border-radius:8px;background:var(--cd);padding:8px 10px;font-size:14px;resize:vertical}
+.q textarea:focus,#x:focus,#note:focus{outline:2px solid var(--ac2);outline-offset:1px}
+.btn{border:1px solid var(--ac);background:var(--ac);color:var(--on);border-radius:10px;padding:9px 16px;font-weight:600;font-size:15px}
+.btn.g{background:var(--cd);color:var(--tx);border-color:var(--bd);font-weight:500}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.done{background:var(--ac2);border-color:var(--ac2)}
+.wnav{display:none}
+body.wz .wnav{display:flex;gap:8px;justify-content:space-between;align-items:center;position:sticky;bottom:env(safe-area-inset-bottom,0px);padding:10px 0;background:linear-gradient(transparent,var(--bg) 30%)}
+.keys{font-size:12px;color:var(--mu);text-align:center;margin-top:2px}
+body:not(.wz) .keys{display:none}
+body.wz #f{max-width:760px}
+#note{width:100%;min-height:300px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical;margin-top:10px}
+#x{width:100%;border:1px solid var(--bd);border-radius:8px;background:var(--cd);padding:8px 10px;font-size:14px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+#rdy{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-weight:600;font-size:13px}
+.badge.ok{background:var(--ok);color:var(--ot)}
+.badge.mi{background:var(--am);color:var(--at)}
+.miss{border:1px solid var(--at);background:transparent;color:var(--at);border-radius:999px;padding:3px 10px;font-size:12.5px;text-decoration:underline}
+.hint{font-size:12.5px;color:var(--mu)}
+#sv{font-size:12px;color:var(--mu);margin-left:auto}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:var(--mu);text-align:center}
+dialog{border:1px solid var(--bd);border-radius:14px;padding:20px;background:var(--cd);color:var(--tx);max-width:390px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+@media (min-width:760px){body:not(.wz) #f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:start}body:not(.wz) #f h2{grid-column:1/-1}}
+@media (min-width:1180px){main{max-width:1560px;display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:0 20px;align-items:start}#mem{grid-column:1;grid-row:1}#f{grid-column:1;grid-row:2}#np{grid-column:2;grid-row:1/3;position:sticky;top:130px;max-height:calc(100vh - 150px);overflow:auto;margin-top:10px}#note{min-height:260px}}
+</style></head>
+<body class="m-both wz">
+<header>
+ <div class="top">
+  <div class="brand">RM Support<small>HRSN · ELIGIBILITY</small></div>
+  <div class="tabs" id="fm"><button data-f="s" class="on">Screening</button><button data-f="e">Eligibility (EA)</button></div>
+  <div class="grow"></div>
+  <div class="seg" id="lg"><button data-m="both" class="on">ES+EN</button><button data-m="es">ES</button><button data-m="en">EN</button></div>
+  <button class="tb" id="btheme"><span class="bi" data-es="Tema" data-en="Theme"></span><small id="thv"></small></button>
+  <button class="tb" id="bexp"><span class="bi" data-es="Exportar" data-en="Export"></span><small class="bi" data-es="Nota .txt" data-en="Note .txt"></small></button>
+  <button class="tb" id="bbar"><span id="bbl"></span><small class="bi" data-es="Progreso" data-en="Progress"></small></button>
+ </div>
+ <div id="barrow"><div id="bar"><i id="bi"></i></div><span id="bt"></span></div>
+</header>
+<main>
+ <div class="card" id="mem">
+  <div id="av"></div>
+  <input id="fn" autocomplete="off" spellcheck="false">
+  <div id="mrow">
+   <div class="seg" id="vm"><button data-w="1" class="on"><span class="bi" data-es="Una por una" data-en="One by one"></span></button><button data-w="0"><span class="bi" data-es="Lista" data-en="List"></span></button></div>
+   <button class="pillbtn" id="nvb"></button>
+   <span class="grow"></span>
+   <button class="pillbtn danger" id="nm"><span class="bi" data-es="Nuevo miembro" data-en="New member"></span></button>
+  </div>
+ </div>
+ <div id="f"></div>
+ <div class="card" id="np">
+  <div id="rdy"></div>
+  <div class="hint" id="pg"></div>
+  <textarea id="x" rows="2"></textarea>
+  <div class="row">
+   <div class="seg" id="nl"><button data-l="en" class="on"><span class="bi" data-es="Nota en inglés" data-en="Note in English"></span></button><button data-l="es"><span class="bi" data-es="Nota en español" data-en="Note in Spanish"></span></button></div>
+   <button class="btn g" id="rg"><span class="bi" data-es="Regenerar" data-en="Regenerate"></span></button>
+   <button class="btn" id="cp"><span class="bi" data-es="Copiar nota" data-en="Copy note"></span></button>
+  </div>
+  <textarea id="note" spellcheck="false"></textarea>
+  <div class="row"><span class="hint" id="st"></span><span id="sv"></span></div>
+ </div>
+</main>
+<footer class="bi" data-es="Privacidad: todo se procesa en este navegador. No se envían datos a servidores externos. “Nuevo miembro” borra todo." data-en="Privacy: everything is processed in this browser. No data is sent to external servers. “New member” clears everything."></footer>
+<dialog id="dlg"><p id="dtx" style="margin:0 0 16px"></p><div class="row" style="justify-content:flex-end"><button class="btn g" id="dno"></button><button class="btn" id="dyes" style="background:#b42318;border-color:#b42318;color:#fff"></button></div></dialog>
+<script>
+const $=id=>document.getElementById(id),SP=x=>x.split('|');
+const U=(es,en)=>'<span class="u"><span class="s">'+es+'</span><span class="e">'+en+'</span></span>';
+let M='both',F='s',L=0,WZ=true,NV=false,BAR=true,cq=null,dirty=false;
+const ui=(es,en)=>M=='es'?es:M=='en'?en:es+' / '+en;
+const O=s=>s.split(';').map(t=>{const f=t[0]=='!';if(f)t=t.slice(1);const i=t.indexOf('='),v=t.slice(0,i),l=SP(t.slice(i+1));return[v,l[0],l[1]||l[0],f?1:0]});
+const YN='y=Yes|Sí;n=No|No',YF='!y=Yes|Sí;n=No|No',NF='y=Yes|Sí;!n=No|No';
+const Q=[],S={},Qm={},XS={s:'',e:''};let cur;
+const sec=s=>{cur=SP(s)};
+function A(f,id,k,t,o,x){x=x||{};const e=SP(t);const q={f,id,k:SP(k),en:e[0],es:e[1],o:o?O(o):[],sec:cur,m:x.m,when:x.when,nav:x.nav,need:x.need?SP(x.need):null,ins:x.i?SP(x.i):null,bad:x.bad};Q.push(q);Qm[id]=q;S[id]={v:[],t:''}}
+const flagged=q=>S[q.id].v.some(v=>q.o.find(o=>o[0]==v)[3]);
+const on=(id,v)=>S[id].v.includes(v);
+const fw=()=>flagged(Qm.f1)||flagged(Qm.f2)||flagged(Qm.fn),tw=()=>flagged(Qm.t1)||flagged(Qm.tn1),hn=()=>flagged(Qm.h1),hp3=()=>S.h3.v.some(v=>v!='none'),rf=()=>on('h3','appl')||flagged(Qm.fd5)||hn();
+const vis=q=>(q.f=='b'||q.f==F)&&(NV||!q.nav)&&(!q.when||q.when());
+const NAV={nav:1},RI={nav:0,i:'Roster data or verbal from the member. If verbal, may need a Provider Attestation.|Dato del roster o verbal del miembro. Si es verbal, puede requerir atestación del proveedor.'};
+const FN='Food insecurity|Inseguridad alimentaria',TR='Transportation|Transporte',MB='Mobility/personal care|Movilidad/cuidado personal',AD='Additional needs (if applicable)|Necesidades adicionales (si aplica)';
+
+sec('Consent & attestation|Consentimiento y atestación');
+A('b','c1','Consent|Consentimiento','“I would like to see, based on your medical history including information Medicaid collects and from Social Services organizations, if you qualify for any services that could be helpful and free to you. Is that okay with you? Do you have any questions?”|“Quisiera ver, según su historial médico, incluyendo la información que recopila Medicaid y organizaciones de servicios sociales, si califica para servicios que le podrían ayudar y que serían gratis. ¿Está de acuerdo? ¿Tiene preguntas?”','y=Member consents|El miembro consiente;!n=Member does not consent|El miembro no consiente',{i:'Confirm consent with the member to move forward.|Confirme el consentimiento del miembro para continuar.',bad:'n',need:'Consent not given|Sin consentimiento'});
+A('s','c2','Re-screen, major life event|Re-evaluación, evento de vida','Are you re-screening this member due to a major life event?|¿Está re-evaluando al miembro por un evento importante de vida?',YF,NAV);
+A('e','sr','Screener reviewed with member|Screener revisado con el miembro','Did you review the HRSN Screener with the member (and complete a new one if required)?|¿Revisó el HRSN Screener con el miembro (y completó uno nuevo si era necesario)?','y=Yes - reviewed|Sí - revisado;!n=No - cannot complete the EA until reviewed|No - no se puede completar el EA hasta revisarlo',{nav:1,i:'You must review the HRSN Screener before the EA. If new needs are identified, exit without saving and complete a new HRSN Screening.|Debe revisar el HRSN Screener antes del EA. Si hay necesidades nuevas, salga sin guardar y haga un nuevo HRSN Screening.',need:'Screener not reviewed|Screener no revisado'});
+A('e','lg','Legal guardian of minor|Tutor legal de menor','If providing this information as parent/guardian of a child under 18, you attest you have legal guardianship and the child cannot provide the information independently.|Si da esta información como padre/tutor de un menor de 18 años, confirma que tiene la tutela legal y que el menor no puede darla por sí mismo.','y=Yes|Sí;n=N/A|N/A',NAV);
+A('e','mh','Multiple households|Varios hogares','Does the member spend considerable time in multiple households?|¿El miembro pasa mucho tiempo en varios hogares?',YF,{i:'May require additional information for service delivery.|Puede requerir información adicional para entregar servicios.'});
+A('b','ma','Member attests accuracy|Miembro confirma exactitud','Do you confirm that all information you provide today is accurate and complete?|¿Confirma que toda la información que da hoy es exacta y completa?','y=Member attests all responses will be accurate|El miembro confirma que las respuestas serán exactas;!n=Member did not attest|El miembro no lo confirma',{i:'Ask the member for verbal attestation.|Pida la atestación verbal del miembro.',need:'Attestation not given|Sin atestación'});
+sec('Conflict of interest check|Verificación de conflicto de interés');
+A('e','ci1','Dual relationship notice|Aviso de doble relación','Was the member notified of a dual relationship?|¿Se notificó al miembro de una doble relación?','y=Yes, the member was notified|Sí, se notificó al miembro;n=No, Navigator does not work for an organization that is also an Enhanced HRSN Service Provider|No, el navegador no trabaja para una organización que también es proveedor Enhanced HRSN',{nav:1,i:'Applies if the entity providing Navigation is also an Enhanced HRSN Service Provider.|Aplica si la entidad que da la Navegación también es proveedor Enhanced HRSN.'});
+A('e','ci2','Prior personal relationship|Relación personal previa','Did you know this member through a prior personal relationship outside the professional client/screening relationship?|¿Conocía al miembro por una relación personal previa fuera de la relación profesional?',YF,NAV);
+A('e','ci3','Financial relationship|Relación financiera','Do you, or someone in your household, have a financial relationship with this person (e.g., paid caregiver)?|¿Usted o alguien de su hogar tiene una relación financiera con esta persona (por ejemplo, cuidador pagado)?',YF,NAV);
+A('e','ci4','Relationship attestation (initials)|Atestación de relación (iniciales)','I attest the relationship status selected above is true and correct and I will handle this case objectively. (add initials)|Confirmo que el estado de relación indicado es verdadero y manejaré este caso objetivamente. (agregue iniciales)',null,NAV);
+
+sec('Enhanced population conditions|Condiciones de población Enhanced');
+A('e','pl','Member plan (roster)|Plan del miembro (roster)','Member plan.|Plan del miembro.',null,{nav:1,i:'From State Membership Roster.|Del Roster estatal.'});
+A('e','hu','Medicaid High Utilizer|Alto utilizador de Medicaid','Does the member meet the definition of a Medicaid High Utilizer?|¿Cumple la definición de Alto Utilizador de Medicaid?',YF,{nav:1,i:RI.i});
+A('e','hh','Enrolled in NYS Health Home|Inscrito en Health Home de NYS','Is the member enrolled in a NYS Health Home (child or adult)?|¿Está inscrito en un Health Home de NYS (niño o adulto)?',YF,{nav:1,i:RI.i});
+A('e','mn','Member under 18|Miembro menor de 18','Is the member under 18 years old?|¿El miembro es menor de 18 años?',YN);
+A('e','pg','Pregnant / postpartum|Embarazada / posparto','Are you currently pregnant or in the postpartum period (12 months after delivery, miscarriage or termination)?|¿Está embarazada o en posparto (12 meses después del parto, aborto espontáneo o interrupción)?','!y=Yes, member self-attested, no provider attestation needed|Sí, el miembro lo declara, no requiere atestación del proveedor;n=No|No');
+A('e','cc','Child <18 with chronic condition|Menor de 18 con condición crónica','Is the member a child under 18 with a chronic condition?|¿Es un menor de 18 años con una condición crónica?',YF,{i:RI.i,when:()=>on('mn','y')});
+A('e','ri','Chronic condition, released from incarceration (90 days)|Condición crónica, liberado de encarcelamiento (90 días)','Does the member have a chronic condition and was released from incarceration in the past 90 days?|¿Tiene una condición crónica y fue liberado de encarcelamiento en los últimos 90 días?',YF,{i:RI.i});
+A('e','hr','High-risk child <18|Menor de 18 de alto riesgo','Is the member a high-risk child under 18 (malnourished, underweight, overweight or obese)?|¿Es un menor de 18 de alto riesgo (desnutrido, bajo peso, sobrepeso u obesidad)?',YF,{i:RI.i,when:()=>on('mn','y')});
+A('e','sm','Sensitive population: SMI / SUD|Población sensible: SMI / SUD','Is the member in the sensitive condition population (Serious Mental Illness or Substance Use Disorder)?|¿Está en la población de condición sensible (enfermedad mental seria o trastorno por uso de sustancias)?',YF,{nav:1,i:RI.i});
+A('e','idd','Sensitive population: IDD|Población sensible: IDD','Is the member in the sensitive condition population (Intellectual Disability Disorder or IDD)?|¿Está en la población de condición sensible (discapacidad intelectual o IDD)?',YF,{nav:1,i:RI.i});
+A('e','lv','Service level|Nivel de servicios','Which service level applies?|¿Qué nivel de servicios aplica?','e=Enhanced Services (Level 2)|Servicios Enhanced (Nivel 2);s=Standard Services (Level 1)|Servicios Standard (Nivel 1)',{nav:1,i:'1+ indicators = Level 2, Enhanced. 0 indicators = Level 1, Standard. Fee-for-service members are Standard only.|1 o más indicadores = Nivel 2, Enhanced. 0 indicadores = Nivel 1, Standard. Miembros fee-for-service solo Standard.'});
+
+sec('Housing|Vivienda');
+A('b','h1','Living situation|Situación de vivienda','What is your living situation today?|¿Cuál es su situación de vivienda hoy?','s=I have a steady place to live|Tengo un lugar estable donde vivir;!w=I have a place to live today, but I am worried about losing it in the future|Hoy tengo dónde vivir, pero me preocupa perderlo en el futuro;!n=I do not have a steady place to live|No tengo un lugar estable donde vivir',{need:'Housing instability|Inestabilidad de vivienda'});
+A('e','hp','Housing need on prior HRSN|Necesidad de vivienda en HRSN previo','Did the member have a housing need on the previously documented HRSN Screener?|¿Tuvo el miembro una necesidad de vivienda en el HRSN Screener documentado anteriormente?',YF,NAV);
+A('e','ho','Housing ownership status|Tenencia de la vivienda','What is your housing ownership status?|¿Cuál es la situación de tenencia de su vivienda?','r=Resident of a single-family or multi-unit primary residence owned or rented by the member or a primary caregiver|Residente de una vivienda principal unifamiliar o multifamiliar propia o alquilada por el miembro o su cuidador;i=Resident in an institution|Residente en una institución;o=Occupies|Ocupa;x=Other|Otro',{when:hn});
+A('b','h3','Housing problems|Problemas de vivienda','Do you have problems with any of the following in your home?|¿Tiene problemas con alguno de lo siguiente en su vivienda?','!mold=Mold growth in home|Moho en la vivienda;!lead=Lead in residence (paint or pipes)|Plomo en la residencia (pintura o tuberías);!pests=Pests such as bugs, ants, mice or lice|Plagas como insectos, hormigas, ratones o piojos;!appl=Inadequate food preparation equipment (stove/oven or fridge not working, no microwave, need pans/utensils)|Equipo inadecuado para preparar comida (estufa/horno o nevera dañados, sin microondas, faltan ollas/utensilios);!smoke=Inadequate smoke detection (missing or not working)|Detectores de humo faltantes o dañados;!heat=Lack of heat|Falta de calefacción;!leak=Water leaks|Filtraciones de agua;none=None of the above|Ninguno',{m:1,i:'Transfer from the screening, or clarify the member’s specific housing needs.|Transfiera del screening o aclare las necesidades específicas de vivienda.',need:'Housing conditions|Condiciones de la vivienda'});
+A('e','h4','Housing waitlist / rental subsidy|Lista de espera / subsidio de renta','Are you on any housing waitlist (HUD, Section 8, local housing authority or other voucher programs) or receiving a rental subsidy?|¿Está en alguna lista de espera de vivienda (HUD, Sección 8, autoridad local de vivienda u otros vouchers) o recibe subsidio de renta?',YN,{when:()=>hn()||hp3()});
+
+sec('Utilities: electric, gas, oil, water|Servicios: luz, gas, petróleo, agua');
+A('b','u1','Utility shut-off threat|Amenaza de corte de servicios','In the past 12 months, has the electric, gas, oil or water company threatened to shut off services in your home?|En los últimos 12 meses, ¿la compañía de luz, gas, petróleo o agua amenazó con cortar los servicios de su hogar?',YF,{need:'Utilities|Servicios (luz, gas, agua)'});
+A('e','us','Utilities situation|Situación de servicios','Can you tell me more about your situation with your utilities?|¿Me puede contar más sobre su situación con los servicios (luz, gas, agua)?',null,{when:()=>flagged(Qm.u1)});
+
+sec('Food|Comida');
+const FO='!o=Often true|Con frecuencia es cierto;!s=Sometimes true|A veces es cierto;n=Never true|Nunca es cierto';
+A('b','f1','Worried food would run out|Preocupación de que la comida se acabe','Within the past 12 months, you worried that your food would run out before you got money to buy more.|En los últimos 12 meses, le preocupó que su comida se acabara antes de tener dinero para comprar más.',FO,{need:FN});
+A('b','f2','Food ran out, no money|Se acabó la comida, sin dinero','Within the past 12 months, the food you bought just didn’t last and you didn’t have money to get more.|En los últimos 12 meses, la comida que compró no le alcanzó y no tenía dinero para comprar más.',FO,{need:FN});
+A('e','fn','Member indicated food need|Miembro indicó necesidad de comida','Did the member indicate they sometimes or often do not have enough food or worry about having enough food?|¿Indicó el miembro que a veces o con frecuencia no tiene suficiente comida o le preocupa no tener suficiente?',YF,{nav:1,need:FN});
+A('e','fa','Adequate food / meals received|Recibe comida adecuada','Are you receiving an adequate amount of food, home-delivered meals or food services?|¿Recibe una cantidad adecuada de comida, comidas a domicilio o servicios de comida?',NF,{when:fw,need:FN});
+A('e','fd2','Can prepare meals|Puede preparar comidas','Can you prepare and serve nutritionally adequate meals by yourself or with help from a caregiver, if supplied with ingredients and instructions?|¿Puede preparar y servir comidas nutritivas usted solo o con ayuda de un cuidador, si se le dan ingredientes e instrucciones?',NF,{when:fw,need:FN});
+A('e','fd4','Ability and supplies to store/cook food|Capacidad y equipo para guardar/cocinar','Do you have the ability and supplies needed to store and cook food, such as a refrigerator, microwave or utensils?|¿Tiene la capacidad y el equipo para guardar y cocinar comida, como nevera, microondas o utensilios?',NF,{when:fw,need:FN});
+A('e','hf','Other household members with food needs|Otros en el hogar con necesidad de comida','Are there any other members in your household who also have Medicaid and may have food needs?|¿Hay otros miembros de su hogar que también tengan Medicaid y puedan tener necesidades de comida?','!y=Yes (Navigator will screen and do the EA for other household members with Medicaid and coordinate meals)|Sí (el navegador hará screening y EA a otros miembros del hogar con Medicaid y coordinará las comidas);n=No|No',{when:fw,need:FN});
+sec('Food assistance details (only if food need)|Detalles de ayuda de comida (solo si hay necesidad)');
+A('e','fd1','Type of food assistance|Tipo de ayuda de comida','What type of food assistance do you need?|¿Qué tipo de ayuda de comida necesita?','r=Raw food / groceries|Comida cruda / víveres;e=Ready-to-eat meals|Comidas listas;b=Both|Ambas',{when:fw});
+A('e','fd3','Kitchen equipment the member has|Equipo de cocina que tiene','Do you have the equipment needed to store and prepare food?|¿Tiene el equipo necesario para guardar y preparar comida?','f=Refrigerator|Nevera;s=Stove/oven|Estufa/horno;m=Microwave|Microondas;p=Pots/pans/utensils|Ollas/sartenes/utensilios',{m:1,when:fw});
+A('e','fd5','Kitchen equipment broken/missing|Equipo de cocina dañado/faltante','Is any kitchen equipment broken or missing?|¿Hay equipo de cocina dañado o faltante?',YF,{when:fw,need:FN,i:'If they cannot store/cook food, ask which supplies or appliances are needed.|Si no puede guardar/cocinar, pregunte qué utensilios o aparatos necesita.'});
+
+sec('Transportation|Transporte');
+A('b','t1','Transportation barrier|Barrera de transporte','In the past 12 months, has lack of reliable transportation kept you from medical appointments, meetings, work or from getting things needed for daily living?|En los últimos 12 meses, ¿la falta de transporte confiable le impidió ir a citas médicas, reuniones, trabajo o conseguir lo necesario para la vida diaria?',YF,{need:TR});
+A('e','tn1','Member indicated unreliable transportation|Miembro indicó transporte poco confiable','Did the member indicate they have unreliable transportation?|¿Indicó el miembro que tiene transporte poco confiable?',YF,{nav:1,need:TR});
+sec('Transportation details (only if transportation need)|Detalles de transporte (solo si hay necesidad)');
+A('e','td1','Transportation type needed|Tipo de transporte necesario','What type of transportation assistance do you need? What activities or appointments do you need help getting to?|¿Qué tipo de ayuda de transporte necesita? ¿A qué actividades o citas necesita ayuda para llegar?','med=Medical appointments|Citas médicas;ph=Pharmacy|Farmacia;gr=Grocery shopping|Supermercado;fp=Food pantry|Despensa de comida;wk=Work|Trabajo;sc=School/training|Escuela/entrenamiento;ot=Other|Otro',{m:1,when:tw,i:'If other, record the detail in the notes box.|Si es otro, anote el detalle en la caja de notas.'});
+A('e','td2','Where to|Destino','Where do you need transportation to?|¿A dónde necesita transporte?',null,{when:tw});
+A('e','td3','Frequency|Frecuencia','How often do you need transportation assistance?|¿Con qué frecuencia necesita ayuda de transporte?','o=One-time|Una vez;w=Weekly|Semanal;m=Monthly|Mensual;a=As needed|Según necesite',{when:tw});
+A('e','td4','Missed things due to transport|Perdió cosas por transporte','Has transportation caused you to miss appointments, work, school or daily activities?|¿El transporte le ha hecho faltar a citas, trabajo, escuela o actividades diarias?',YF,{when:tw,need:TR});
+A('e','ta','Special ride accommodations|Acomodaciones especiales para el viaje','Do you require any special accommodations for the ride?|¿Necesita alguna acomodación especial para el viaje?',YF,{when:tw,need:TR});
+A('e','tt','Type of accommodation|Tipo de acomodación','What type of accommodation do you need for the ride?|¿Qué tipo de acomodación necesita para el viaje?',null,{when:()=>tw()&&flagged(Qm.ta)});
+A('e','tp','Transportation program|Programa de transporte','Are you a current transportation program recipient?|¿Recibe actualmente un programa de transporte?',YN,{when:tw});
+A('e','tw2','Transport waivers|Waivers de transporte','Do you already receive transportation services (OPWDD, TBI, NHTD or Children’s Waiver)?|¿Ya recibe servicios de transporte (OPWDD, TBI, NHTD o Children’s Waiver)?',YN,{when:tw});
+
+sec('Employment & income|Empleo e ingresos');
+A('b','e1','Help with work|Ayuda con trabajo','Do you want help finding or keeping work or a job?|¿Quiere ayuda para encontrar o mantener un trabajo?','n=I do not need or want help|No necesito ni quiero ayuda;!f=Yes - currently unemployed / wants support finding work|Sí - desempleado/a, quiere ayuda para encontrar trabajo;!k=Yes - wants support keeping work|Sí - quiere ayuda para mantener su trabajo',{need:'Employment|Empleo'});
+A('e','e2','Income from any source|Ingresos de alguna fuente','Do you currently receive income from any source?|¿Recibe ingresos de alguna fuente actualmente?',YN);
+sec('Education|Educación');
+A('b','d1','Help with school/training|Ayuda con escuela/entrenamiento','Do you want help with school or training? For example, starting or completing job training or getting a high school diploma, GED or equivalent.|¿Quiere ayuda con escuela o entrenamiento? Por ejemplo, empezar o completar entrenamiento laboral u obtener un diploma de escuela superior, GED o equivalente.',YF,{need:'Education/training|Educación/entrenamiento'});
+
+sec('Safety|Seguridad');
+const SC='1=Never (1)|Nunca (1);2=Rarely (2)|Raramente (2);!3=Sometimes (3)|A veces (3);!4=Fairly often (4)|Con frecuencia (4);!5=Frequently (5)|Muy frecuente (5)';
+[['hurt','physically hurt you','le lastima físicamente'],['insult','insult or talk down to you','le insulta o menosprecia'],['threat','threaten you with harm','le amenaza con hacerle daño'],['scream','scream or curse at you','le grita o le maldice']].forEach((a,i)=>A('s','s'+i,'Safety: '+a[0]+'|Seguridad: '+a[0],'How often does anyone, including family and friends, '+a[1]+'?|¿Con qué frecuencia alguien, incluyendo familia y amigos, '+a[2]+'?',SC,{need:'Safety concern|Preocupación de seguridad'}));
+
+sec('Physical ability|Habilidad física');
+const PH='!y=Yes|Sí;n=No|No;d=Asked but member declined to answer|Se preguntó pero el miembro no quiso responder;x=Screener did not ask Member|El screener no le preguntó al miembro';
+A('b','m1','Difficulty walking/stairs|Dificultad para caminar/escaleras','Do you have serious difficulty walking or climbing stairs?|¿Tiene dificultad seria para caminar o subir escaleras?',PH,{need:MB,i:'Ages 5 and older.|Para personas de 5 años o más.'});
+A('b','m2','Difficulty dressing/bathing|Dificultad para vestirse/bañarse','Do you have difficulty dressing or bathing?|¿Tiene dificultad para vestirse o bañarse?',PH,{need:MB,i:'Ages 5 and older.|Para personas de 5 años o más.'});
+A('e','hm','Home accessibility/safety modifications|Modificaciones de accesibilidad/seguridad','Do you need home accessibility or safety modifications? What kind?|¿Necesita modificaciones de accesibilidad o seguridad en el hogar? ¿Cuáles?',null,{when:()=>flagged(Qm.m1)||flagged(Qm.m2)});
+
+sec('Screening wrap-up|Cierre del screening');
+A('s','n1','Continue with a Navigator|Continuar con un navegador','Would you like to continue with a Navigator for further help with these needs and connecting to resources?|¿Le gustaría continuar con un navegador para más ayuda con estas necesidades y conexión a recursos?','!y=Yes - I will act as the Navigator and start the Eligibility Assessment next|Sí - yo seré el navegador e iniciaré el Eligibility Assessment;!r=Yes - refer to a trusted Navigator within the SCN|Sí - referir a un navegador de confianza dentro del SCN;n=No|No',{need:'Navigator requested|Navegador solicitado'});
+A('s','tm','Minutes with member|Minutos con el miembro','How long did you interact with the member for this screener? (minutes)|¿Cuánto tiempo interactuó con el miembro en este screener? (minutos)',null,NAV);
+A('s','sl','Language of screening|Idioma del screening','In what language was this screening conducted?|¿En qué idioma se hizo este screening?','en=English|Inglés;es=Spanish|Español;ot=Other|Otro');
+
+sec('Verification of needs|Verificación de necesidades');
+A('e','nn','New needs vs. HRSN Screener|Necesidades nuevas vs. HRSN Screener','Were new needs identified during this Eligibility Assessment that differ from the HRSN Screener?|¿Se identificaron necesidades nuevas en este EA que son diferentes a las del HRSN Screener?','!y=Yes - completed a new HRSN screener with the member (not a major life event)|Sí - hice un nuevo HRSN screener con el miembro (no es evento importante de vida);n=No - continue this Eligibility Assessment|No - continuar este Eligibility Assessment',{nav:1,need:'New needs vs. screener|Necesidades nuevas vs. screener'});
+sec('Clinical criteria & service duplication|Criterios clínicos y duplicación de servicios');
+A('e','pt','Plan type (roster)|Tipo de plan (roster)','Plan type description.|Descripción del tipo de plan.',null,{nav:1,i:'From Membership Roster. If MAP or Partial MLTC, check the box in the system.|Del Roster. Si es MAP o MLTC parcial, marque la casilla en el sistema.'});
+A('e','pr','Current programs|Programas actuales','Are you currently receiving services through any of the programs listed in the system? Which ones?|¿Recibe servicios actualmente de alguno de los programas del sistema? ¿Cuáles?',null,NAV);
+sec('Additional program identification|Identificación de programas adicionales');
+A('e','b1','Receives SNAP|Recibe SNAP','Do you currently receive SNAP (food stamps)?|¿Recibe actualmente SNAP (estampillas de comida)?',YN,{when:fw});
+A('e','b2','Receives TANF/WIC/Cash|Recibe TANF/WIC/Efectivo','Do you currently receive TANF, WIC or cash assistance?|¿Recibe actualmente TANF, WIC o asistencia en efectivo?',YN);
+A('e','fo','Other food assistance|Otra ayuda de comida','Do you receive any other food assistance at this time?|¿Recibe alguna otra ayuda de comida en este momento?',YN,{when:fw});
+
+sec('Primary care|Atención primaria');
+const PC='y=Yes|Sí;n=No|No;r=Seeker did not respond|El solicitante no respondió;x=Navigator did not ask|El navegador no preguntó';
+A('e','pc','Has primary care doctor|Tiene médico de cabecera','Do you have a primary care doctor?|¿Tiene un médico de cabecera (primary care)?',PC);
+A('e','pcn','PCP name (roster)|Nombre del PCP (roster)','Name of PCP.|Nombre del PCP.',null,{nav:1,i:'From State Membership Roster.|Del Roster estatal.'});
+A('e','pcp','PCP phone (roster)|Teléfono del PCP (roster)','PCP phone number.|Teléfono del PCP.',null,{nav:1,i:'From State Membership Roster.|Del Roster estatal.'});
+A('e','hc','Wants help with other providers|Quiere ayuda con otros proveedores','Do you need or want help connecting to any other health care providers at this time? For example, a dentist, mental health, substance use or eye care.|¿Necesita o desea ayuda para conectarse con otros proveedores de salud en este momento? Por ejemplo, dentista, salud mental, uso de sustancias o cuidado de la vista.','!y=Yes|Sí;n=No|No;r=Seeker did not respond|El solicitante no respondió;x=Navigator did not ask|El navegador no preguntó',{need:'Health care connection|Conexión a proveedores de salud'});
+A('e','pca','PCP address (if known)|Dirección del PCP (si la sabe)','What is your primary care doctor’s address, if you know it?|¿Cuál es la dirección de su médico de cabecera, si la sabe?',null,{when:()=>on('pc','y')});
+A('e','pcl','PCP clinic phone|Teléfono de la clínica','What is the clinic phone number?|¿Cuál es el teléfono de la clínica?',null,{when:()=>on('pc','y')});
+
+sec('Next steps|Próximos pasos');
+A('e','r1','Wants services/resources|Quiere servicios/recursos','Would you like to be connected to services or resources for any of the needs we discussed today?|¿Le gustaría ser conectado a servicios o recursos para las necesidades que hablamos hoy?',YN);
+A('e','a1','Verbal confirmation: info is true|Confirmación verbal: información verdadera','Do you confirm that all information provided during today’s screening and eligibility assessment is true and accurate?|¿Confirma que toda la información de hoy, del screening y de la evaluación de elegibilidad, es verdadera y exacta?','y=Member attests all responses are accurate|El miembro confirma que todas las respuestas son exactas;!n=No|No',{i:'Ask the member to verbally confirm.|Pida al miembro que lo confirme verbalmente.',need:'Attestation not given|Sin atestación'});
+A('e','mm','Household members with MMC|Personas del hogar con MMC','How many people in your household, including you, have active Medicaid Managed Care (MMC) coverage?|¿Cuántas personas en su hogar, incluyéndole a usted, tienen cobertura activa de Medicaid Managed Care (MMC)?',null,{when:fw});
+
+sec('Additional questions (if applicable)|Preguntas adicionales (si aplica)');
+const CR=(id,k,en,es)=>A('e',id,k,en+'|'+es,YF,{nav:1,need:AD,i:'From Membership Roster.|Del Roster.'});
+CR('rc','Chronic condition (roster)|Condición crónica (roster)','Does the member have a chronic condition?','¿Tiene el miembro una condición crónica?');
+CR('ra','Uncontrolled asthma (roster)|Asma no controlada (roster)','Does the member have uncontrolled asthma?','¿Tiene asma no controlada?');
+CR('re','Enteral/parenteral nutrition (roster)|Nutrición enteral/parenteral (roster)','Does the member have enteral or parenteral nutrition therapy?','¿Tiene terapia de nutrición enteral o parenteral?');
+CR('rh','Heat-related illness ER/UC (roster)|Enfermedad por calor ER/UC (roster)','Heat-related illness requiring an ER or urgent care visit?','¿Enfermedad por calor que requirió visita a emergencias o urgencias?');
+CR('rk','Cold-related illness ER/UC (roster)|Enfermedad por frío ER/UC (roster)','Cold-related illness requiring an ER or urgent care visit?','¿Enfermedad por frío que requirió visita a emergencias o urgencias?');
+CR('rt','Thermoregulation conditions/meds (roster)|Condiciones/medicamentos de termorregulación (roster)','Conditions and medications interfering with thermoregulation?','¿Condiciones y medicamentos que interfieren con la termorregulación?');
+const CY=(id,k,en,es,fl,w,x)=>A('e',id,k,en+'|'+es,fl?YF:YN,Object.assign({need:AD,when:w},x||{}));
+CY('nr','Housing program|Programa de vivienda','Are you a current housing program recipient?','¿Recibe actualmente un programa de vivienda?',0,()=>hn()||hp3());
+CY('ne','Nutritional education program|Programa de educación nutricional','Are you a current nutritional education program recipient?','¿Recibe un programa de educación nutricional?',0,fw);
+CY('ns','Nutritional services program|Programa de servicios de nutrición','Are you a current nutritional services program recipient?','¿Recibe un programa de servicios de nutrición?',0,fw);
+CY('fs','Food service program|Programa de servicio de comida','Are you a current food service program recipient?','¿Recibe un programa de servicio de comida?',0,fw);
+CY('cw','Transferring out of child welfare|Saliendo de bienestar infantil','Is the member transferring out of the child welfare system?','¿Está saliendo del sistema de bienestar infantil?',1,()=>on('mn','y'));
+CY('ic','Transferring from institutional care|Saliendo de cuidado institucional','Are you transferring from institutional care?','¿Está saliendo de cuidado institucional?',1);
+CY('hmp','Health issues from mold/pests|Problemas de salud por moho/plagas','Are you having health issues (allergies, breathing problems, skin conditions) due to mold or pests in the home?','¿Tiene problemas de salud (alergias, problemas para respirar, condiciones de la piel) por moho o plagas en la vivienda?',1,()=>on('h3','mold')||on('h3','pests'));
+CY('hl','Homelessness / at risk|Sin hogar / en riesgo','Are you experiencing homelessness or at risk for homelessness?','¿Está sin hogar o en riesgo de quedarse sin hogar?',1,hn);
+CY('mr','Medication needs refrigeration|Medicamento requiere refrigeración','Are you prescribed medication that requires refrigeration?','¿Tiene recetado un medicamento que requiere refrigeración?',1,rf);
+CY('bm','Refrigeration for breast milk|Refrigeración para leche materna','Do you require refrigeration for breast milk?','¿Necesita refrigeración para leche materna?',1,()=>flagged(Qm.pg));
+CY('mu','Medical respite|Respiro médico','Does the member meet the qualifications for medical respite?','¿Cumple los requisitos para respiro médico?',1,hn,{nav:1});
+CY('cd','Childcare assistance|Ayuda con cuidado de niños','Do you need assistance with childcare?','¿Necesita ayuda con el cuidado de niños?',1);
+CY('tmp','Temperature/air quality issues|Problemas de temperatura/aire','Do you have temperature or air quality (ventilation) issues at home that are affecting your health?','¿Tiene problemas de temperatura o calidad del aire (ventilación) en casa que afectan su salud?',1,()=>on('h3','heat')||on('asm','y'));
+CY('mf','Needs mini-refrigerator|Necesita mini refrigerador','Are you in need of a mini-refrigerator?','¿Necesita un mini refrigerador?',1,rf);
+CY('asm','Asthma|Asma','Do you have asthma?','¿Tiene asma?',0);
+CY('aw','Home conditions worsen asthma|Condiciones del hogar empeoran el asma','Are your current home conditions worsening your asthma?','¿Las condiciones actuales de su hogar empeoran su asma?',1,()=>on('asm','y'));
+CY('as','Meets asthma severity (remediation)|Cumple severidad de asma (remediación)','Does the member meet asthma severity for asthma remediation?|¿Cumple la severidad de asma para remediación?'.split('|')[0],'¿Cumple la severidad de asma para remediación?',1,()=>on('asm','y'),{nav:1,i:'1+ hospital stay, 2+ ED visits, 3+ urgent care visits, oral steroids 2+ times, or rescue inhaler filled.|1+ hospitalización, 2+ visitas a emergencias, 3+ a urgencias, esteroides orales 2+ veces o inhalador de rescate surtido.'});
+
+/* ---------- UI ---------- */
+const P={fn:$('fn')};
+function T(en,es){const w=document.createElement('span'),s=document.createElement('span'),e=document.createElement('span');s.className='s';s.textContent=es;e.className='e';e.textContent=en;w.append(s,e);return w}
+function hydrate(){document.querySelectorAll('.bi').forEach(n=>{n.innerHTML=U(n.dataset.es,n.dataset.en);n.classList.remove('bi');n.classList.add('hy')});document.querySelectorAll('footer.hy').forEach(()=>{})}
+const USER='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
+function avatar(){const w=P.fn.value.trim().split(/\s+/).filter(Boolean);const a=$('av');if(w.length)a.textContent=(w[0][0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase();else a.innerHTML=USER}
+const secs=[];
+Q.forEach(q=>{const root=$('f');
+ if(!secs.length||secs[secs.length-1].s!==q.sec){const h=document.createElement('h2');h.append(T(q.sec[0],q.sec[1]));root.append(h);secs.push({s:q.sec,h,qs:[]})}
+ secs[secs.length-1].qs.push(q);
+ const c=document.createElement('div');c.className='q';q.el=c;
+ if(q.nav){const g=document.createElement('span');g.className='tag';g.textContent='NAVEGADOR / NAVIGATOR';c.append(g)}
+ if(q.ins){const d=document.createElement('div');d.className='ins';d.append(T(q.ins[0],q.ins[1]));c.append(d)}
+ const sc=document.createElement('div');sc.className='script'+(q.nav?' nv':'');sc.append(T(q.en,q.es));c.append(sc);
+ if(q.o.length){const r=document.createElement('div');r.className='chips';
+  q.o.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';if(i<9){const k=document.createElement('kbd');k.textContent=i+1;b.append(k)}b.append(T(o[1],o[2]));b.onclick=()=>pick(q,o[0]);o.b=b;r.append(b)});c.append(r)}
+ if(q.bad){const g=document.createElement('div');g.className='guide';g.hidden=true;q.gd=g;
+  g.innerHTML='<div>'+U('Cierre de llamada: agradezca al miembro por su tiempo, respete su decisión y no continúe con las preguntas. La nota de cierre ya está lista.','Closing the call: thank the member for their time, respect their decision and do not continue with the questions. The closing note is ready.')+'</div>';
+  const bt=document.createElement('button');bt.className='btn';bt.type='button';bt.innerHTML=U('Ir a nota de cierre','Go to closing note');bt.onclick=()=>{upd();$('np').scrollIntoView({behavior:'smooth',block:'start'})};g.append(bt);c.append(g)}
+ const ta=document.createElement('textarea');ta.rows=1;ta.oninput=()=>{S[q.id].t=ta.value;upd()};q.ta=ta;c.append(ta);root.append(c)});
+const wn=document.createElement('div');wn.className='wnav';wn.innerHTML='<button class="btn g" id="wb">← '+U('Atrás','Back')+'</button><span class="hint" id="wc"></span><button class="btn" id="wx"></button>';$('f').append(wn);
+const ky=document.createElement('div');ky.className='keys';$('f').append(ky);
+cq=Q[0];
+
+function paint(q){const a=S[q.id].v;q.o.forEach(o=>{const s=a.includes(o[0]);o.b.classList.toggle('on',s);o.b.classList.toggle('bad',s&&q.bad===o[0])});if(q.gd)q.gd.hidden=!(q.bad&&a.includes(q.bad))}
+function pick(q,v){const s=S[q.id];let a=s.v;
+ if(q.m){if(a.includes(v))a=a.filter(x=>x!=v);else{a=a.concat(v);a=v==='none'?['none']:a.filter(x=>x!=='none')}}else a=a.includes(v)?[]:[v];
+ s.v=a;paint(q);upd();if(WZ&&!q.m&&a.length&&q.bad!==a[0])setTimeout(()=>{if(cq===q)go(1)},280)}
+function go(d){const v=Q.filter(vis),i=v.indexOf(cq)+d;if(i>=v.length){$('np').scrollIntoView({behavior:'smooth'});return}if(i>=0){cq=v[i];upd();scrollTo(0,0)}}
+function jump(id){const q=Qm[id];if(!vis(q))return;cq=q;upd();if(WZ)scrollTo(0,0);else q.el.scrollIntoView({behavior:'smooth',block:'center'})}
+$('wb').onclick=()=>go(-1);$('wx').onclick=()=>go(1);
+
+/* ---------- NOTE ---------- */
+function gen(l){
+ const D=new Date().toLocaleString(l?'es-US':'en-US',{dateStyle:'medium',timeStyle:'short'}),bar='────────────────────────────────',nm=P.fn.value.trim(),x=$('x').value.trim();
+ if(S.c1.v[0]=='n'){const o=[l?'NOTA DE CIERRE – SCREENING / EA HRSN':'CLOSING NOTE – HRSN SCREENING / EA','RM Support',D,bar];if(nm)o.push((l?'Miembro: ':'Member: ')+nm);
+  o.push('',l?'RESULTADO':'OUTCOME',bar,l?'  El miembro no dio su consentimiento para continuar. El cuestionario no se completó por decisión del miembro.':'  The member did not consent to continue. The questionnaire was not completed per the member’s decision.');
+  if(x)o.push('',l?'NOTAS ADICIONALES':'ADDITIONAL NOTES',bar,x);$('pg').textContent=ui('Cierre por falta de consentimiento','Closed: consent not given');return o.join('\n')}
+ const T0=F=='e'?(l?'NOTA DE EVALUACIÓN DE ELEGIBILIDAD (EA)':'ELIGIBILITY ASSESSMENT (EA) NOTE'):(l?'NOTA DE SCREENING HRSN':'HRSN SCREENING NOTE');
+ const vq=Q.filter(vis),needs={},sect={},un=[];
+ vq.forEach(q=>{const s=S[q.id],t=s.t.trim(),a=s.v.map(v=>q.o.find(o=>o[0]==v)[1+l]).join(', '),fl=flagged(q);
+  if(!a&&!t){un.push(q.k[l]);return}
+  (sect[q.sec[l]]=sect[q.sec[l]]||[]).push('  - '+q.k[l]+': '+[a,t&&(l?'Notas: ':'Notes: ')+t].filter(Boolean).join(' | ')+(fl?'   [!]':''));
+  if(fl){const n=(q.need||q.sec)[l];(needs[n]=needs[n]||[]).push(q.k[l]+(a?': '+a:''))}});
+ if(F=='s'){const sc=[0,1,2,3].map(i=>+(S['s'+i].v[0]||0));if(sc.every(v=>v)){const n=sc.reduce((a,b)=>a+b),z=Qm.s0.sec[l];(sect[z]=sect[z]||[]).push('  - '+(l?'Puntaje total de seguridad: ':'Total safety score: ')+n+(n>=11?(l?' (screening positivo, 11 o más)':' (positive screen, 11 or more)'):(l?' (negativo, menos de 11)':' (negative, under 11)')))}}
+ const o=[T0,'RM Support',D,bar];if(nm)o.push((l?'Miembro: ':'Member: ')+nm);
+ o.push('',l?'RESUMEN DE NECESIDADES':'NEEDS SUMMARY',bar);
+ const nk=Object.keys(needs);
+ o.push(nk.length?nk.map(n=>'  • '+n+' — '+needs[n].join('; ')).join('\n'):(l?'  Ninguna necesidad marcada':'  No needs marked'));
+ o.push('',l?'DETALLE POR SECCIÓN':'DETAILS BY SECTION',bar);
+ for(const k in sect)o.push(k.toUpperCase(),sect[k].join('\n'),'');
+ if(x)o.push(l?'NOTAS ADICIONALES':'ADDITIONAL NOTES',bar,x,'');
+ o.push((l?'SIN CONTESTAR (':'NOT YET ANSWERED (')+un.length+')',bar,un.length?un.join(' · '):(l?'Todo contestado':'All answered'));
+ $('pg').textContent=ui('Contestadas ','Answered ')+(vq.length-un.length)+'/'+vq.length;
+ return o.join('\n')}
+
+function status(){const r=$('rdy');r.innerHTML='';const miss=[];
+ if(!P.fn.value.trim())miss.push(['name',ui('Nombre del miembro','Member name')]);
+ if(!S.c1.v.length)miss.push(['c1',ui('Consentimiento','Consent')]);
+ if(!miss.length){const b=document.createElement('span');b.className='badge ok';b.textContent='✓ '+ui('Lista para copiar','Ready to copy');r.append(b)}
+ else{const b=document.createElement('span');b.className='badge mi';b.textContent=ui('Falta:','Missing:');r.append(b);miss.forEach(m=>{const x=document.createElement('button');x.type='button';x.className='miss';x.textContent=m[1];x.onclick=()=>{if(m[0]=='name'){scrollTo(0,0);P.fn.focus()}else jump('c1')};r.append(x)})}}
+
+let sT;function save(){clearTimeout(sT);sT=setTimeout(()=>{try{const s={};Q.forEach(q=>{const d=S[q.id];if(d.v.length||d.t)s[q.id]=d});localStorage.setItem('rm_hrsn_draft_v1',JSON.stringify({S:s,fn:P.fn.value,x:Object.assign({},XS,{[F]:$('x').value}),F,NV,WZ,L,cq:cq&&cq.id}));$('sv').textContent=ui('Guardado local','Saved locally')+' · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}catch(e){$('sv').textContent=ui('No se pudo guardar','Could not save')}},400)}
+
+function upd(){const v=Q.filter(vis);avatar();
+ if(WZ){if(!v.includes(cq))cq=v.find(q=>Q.indexOf(q)>Q.indexOf(cq))||v[v.length-1];
+  Q.forEach(q=>q.el.hidden=q!==cq);secs.forEach(g=>g.h.hidden=!g.qs.includes(cq));
+  const i=v.indexOf(cq);$('bi').style.width=((i+1)/v.length*100)+'%';$('bt').textContent=(i+1)+' / '+v.length;$('wc').textContent=(i+1)+' / '+v.length;$('wb').disabled=i<=0;
+  $('wx').innerHTML=i>=v.length-1?U('Ver nota','View note')+' ↓':U('Siguiente','Next')+' → <kbd style="font:600 11px monospace;opacity:.8">Enter</kbd>'}
+ else{secs.forEach(g=>g.h.hidden=!g.qs.some(vis));Q.forEach(q=>q.el.hidden=!vis(q));const a=v.filter(q=>S[q.id].v.length||S[q.id].t.trim()).length;$('bi').style.width=(v.length?a/v.length*100:0)+'%';$('bt').textContent=a+' / '+v.length}
+ Q.forEach(q=>q.el.classList.toggle('done',!!(S[q.id].v.length||S[q.id].t.trim())));
+ if(!dirty)$('note').value=gen(L);else gen(L);status();save()}
+
+function labels(){
+ P.fn.placeholder=ui('Nombre completo del miembro','Member full name');
+ $('x').placeholder=ui('Notas adicionales (escribe rápido, no importa)','Extra notes (type fast, it is fine)');
+ Q.forEach(q=>q.ta.placeholder=ui('Notas','Notes'));
+ $('thv').textContent=document.documentElement.dataset.theme=='dark'?ui('Oscuro','Dark'):ui('Claro','Light');
+ $('bbl').textContent=BAR?ui('Ocultar barra','Hide bar'):ui('Mostrar barra','Show bar');
+ $('nvb').textContent=ui('Preguntas del navegador: ','Navigator questions: ')+(NV?ui('Sí','On'):ui('No','Off'));
+ $('nvb').classList.toggle('on',NV);
+ ky.textContent=ui('Atajos: 1-9 elegir opción · Enter o → siguiente · ← atrás','Shortcuts: 1-9 pick option · Enter or → next · ← back');
+ $('dtx').textContent=ui('Se borrarán el nombre, las respuestas y el borrador guardado en este navegador. ¿Continuar?','This will erase the name, answers and the draft saved in this browser. Continue?');
+ $('dno').textContent=ui('Cancelar','Cancel');$('dyes').textContent=ui('Borrar todo','Erase everything');
+ $('barrow').hidden=!BAR}
+function prefs(){try{localStorage.setItem('rm_hrsn_prefs',JSON.stringify({theme:document.documentElement.dataset.theme,M,BAR}))}catch(e){}}
+function setM(m){M=m;document.body.classList.remove('m-both','m-es','m-en');document.body.classList.add('m-'+m);document.querySelectorAll('#lg button').forEach(b=>b.classList.toggle('on',b.dataset.m==m));labels();upd();prefs()}
+function setF(f){XS[F]=$('x').value;F=f;$('x').value=XS[F];document.querySelectorAll('#fm button').forEach(b=>b.classList.toggle('on',b.dataset.f==f));dirty=false;cq=Q.find(vis);upd();scrollTo(0,0)}
+function setWZ(w){WZ=w;document.body.classList.toggle('wz',w);document.querySelectorAll('#vm button').forEach(b=>b.classList.toggle('on',(b.dataset.w=='1')==w));upd()}
+
+/* ---------- CONTROLS ---------- */
+P.fn.oninput=upd;$('x').oninput=upd;$('note').oninput=()=>{dirty=true;save()};
+$('rg').onclick=()=>{dirty=false;upd()};
+document.querySelectorAll('#lg button').forEach(b=>b.onclick=()=>setM(b.dataset.m));
+document.querySelectorAll('#fm button').forEach(b=>b.onclick=()=>setF(b.dataset.f));
+document.querySelectorAll('#vm button').forEach(b=>b.onclick=()=>setWZ(b.dataset.w=='1'));
+document.querySelectorAll('#nl button').forEach(b=>b.onclick=()=>{L=b.dataset.l=='es'?1:0;document.querySelectorAll('#nl button').forEach(x=>x.classList.toggle('on',x==b));dirty=false;upd()});
+$('nvb').onclick=()=>{NV=!NV;labels();upd()};
+$('btheme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme=='dark'?'light':'dark';labels();prefs()};
+$('bbar').onclick=()=>{BAR=!BAR;labels();prefs()};
+$('bexp').onclick=()=>{const t=$('note').value,nm=P.fn.value.trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'miembro';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='nota-HRSN-'+nm+'-'+new Date().toISOString().slice(0,10)+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+let cT;$('cp').onclick=async()=>{const n=$('note');let ok=true;try{await navigator.clipboard.writeText(n.value)}catch(e){n.select();ok=document.execCommand('copy')}
+ const b=$('cp');if(!ok){$('st').textContent=ui('Selecciona y copia manualmente','Select and copy manually');return}
+ b.innerHTML=U('¡Copiada!','Copied!');b.classList.add('done');clearTimeout(cT);cT=setTimeout(()=>{b.innerHTML=U('Copiar nota','Copy note');b.classList.remove('done')},2000)};
+function hasData(){return P.fn.value.trim()||$('x').value.trim()||XS.s||XS.e||Q.some(q=>S[q.id].v.length||S[q.id].t.trim())}
+function wipe(){try{localStorage.removeItem('rm_hrsn_draft_v1')}catch(e){}location.reload()}
+$('nm').onclick=()=>{if(hasData())$('dlg').showModal();else wipe()};
+$('dno').onclick=()=>$('dlg').close();$('dyes').onclick=wipe;
+document.addEventListener('keydown',e=>{if(!WZ||e.ctrlKey||e.metaKey||e.altKey||$('dlg').open)return;const t=e.target;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)return;
+ const n=+e.key;if(n>=1&&n<=9&&cq&&cq.o[n-1]){pick(cq,cq.o[n-1][0]);e.preventDefault();return}
+ if(e.key=='ArrowRight'||(e.key=='Enter'&&t===document.body)){go(1);e.preventDefault()}
+ else if(e.key=='ArrowLeft'){go(-1);e.preventDefault()}});
+
+/* ---------- INIT ---------- */
+hydrate();
+try{const p=JSON.parse(localStorage.getItem('rm_hrsn_prefs')||'null');if(p){if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.M)M=p.M;if(typeof p.BAR=='boolean')BAR=p.BAR}}catch(e){}
+if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+try{const d=JSON.parse(localStorage.getItem('rm_hrsn_draft_v1')||'null');if(d){P.fn.value=d.fn||'';Object.assign(XS,d.x||{});for(const id in d.S||{})if(S[id]){S[id]=d.S[id];Qm[id].ta.value=d.S[id].t||''}
+ NV=!!d.NV;WZ=d.WZ!==false;L=d.L||0;F=d.F||'s';if(d.cq&&Qm[d.cq])cq=Qm[d.cq]}}catch(e){}
+Q.forEach(paint);
+document.querySelectorAll('#fm button').forEach(b=>b.classList.toggle('on',b.dataset.f==F));
+document.querySelectorAll('#nl button').forEach(b=>b.classList.toggle('on',(b.dataset.l=='es')==!!L));
+$('x').value=XS[F]||'';document.body.classList.toggle('wz',WZ);document.querySelectorAll('#vm button').forEach(b=>b.classList.toggle('on',(b.dataset.w=='1')==WZ));
+if(!Q.filter(vis).includes(cq))cq=Q.find(vis);
+setM(M);
+</script></body></html>
